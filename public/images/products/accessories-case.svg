@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <rect width="800" height="800" fill="#ffffff"/>
+  <ellipse cx="400" cy="645" rx="260" ry="34" fill="#0f172a" fill-opacity="0.09"/>
+  <!-- Hard-shell Carrying Case -->
+  <rect x="130" y="210" width="370" height="390" rx="44" fill="#1e293b" stroke="#0f172a" stroke-width="6"/>
+  <rect x="155" y="235" width="320" height="340" rx="30" fill="#334155"/>
+  <path d="M245 210V174C245 156 259 142 277 142H353C371 142 385 156 385 174V210" stroke="#0f172a" stroke-width="22" stroke-linecap="round"/>
+  <rect x="190" y="290" width="250" height="22" rx="11" fill="#1e293b"/>
+  <rect x="190" y="340" width="250" height="22" rx="11" fill="#1e293b"/>
+  <rect x="190" y="390" width="250" height="22" rx="11" fill="#1e293b"/>
+  <rect x="275" y="455" width="80" height="24" rx="8" fill="#e11d48"/>
+  <!-- Smart Battery Charging Hub -->
+  <rect x="440" y="380" width="225" height="230" rx="28" fill="#0f172a" stroke="#475569" stroke-width="4"/>
+  <rect x="466" y="405" width="173" height="105" rx="16" fill="#1e293b"/>
+  <rect x="486" y="425" width="38" height="65" rx="6" fill="#38bdf8"/>
+  <rect x="534" y="425" width="38" height="65" rx="6" fill="#0ea5e9"/>
+  <rect x="582" y="425" width="38" height="65" rx="6" fill="#0284c7"/>
+  <circle cx="515" cy="548" r="7" fill="#22c55e"/>
+  <circle cx="545" cy="548" r="7" fill="#22c55e"/>
+  <circle cx="575" cy="548" r="7" fill="#38bdf8"/>
+  <!-- Braided USB-C Cable Loop -->
+  <path d="M510 315C510 265 620 265 620 315C620 365 510 365 510 315Z" stroke="#0f172a" stroke-width="16"/>
+  <rect x="482" y="302" width="38" height="24" rx="5" fill="#e11d48"/>
+  <rect x="610" y="302" width="38" height="24" rx="5" fill="#0ea5e9"/>
+</svg>

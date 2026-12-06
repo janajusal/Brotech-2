@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-orbit: "Orbitron", "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #04050a;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #04050a;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070912;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6d28d9, #2563eb);
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-orbit {
+  font-family: var(--font-orbit);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 21, 38, 0.84) 0%, rgba(8, 11, 21, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-panel-neon {
+  background: linear-gradient(155deg, rgba(20, 24, 45, 0.88) 0%, rgba(8, 10, 20, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.08) inset,
+    0 20px 50px -15px rgba(2, 6, 23, 0.9),
+    0 0 36px -14px rgba(147, 51, 234, 0.28);
+}
+
+.neon-cta-primary {
+  background: linear-gradient(95deg, #9333ea 0%, #4f46e5 48%, #06b6d4 100%);
+  box-shadow:
+    0 0 24px -4px rgba(147, 51, 234, 0.65),
+    0 0 16px -6px rgba(6, 182, 212, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+.neon-cta-primary:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    0 0 32px -2px rgba(168, 85, 247, 0.85),
+    0 0 24px -4px rgba(34, 211, 238, 0.7);
+}
+
+.hero-gradient-text {
+  background: linear-gradient(95deg, #e879f9 0%, #a855f7 32%, #3b82f6 68%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes subtleShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.announcement-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(88, 28, 135, 0.55) 0%,
+    rgba(37, 99, 235, 0.45) 35%,
+    rgba(6, 182, 212, 0.35) 55%,
+    rgba(88, 28, 135, 0.55) 100%
+  );
+  background-size: 200% 100%;
+  animation: subtleShimmer 12s linear infinite;
+}

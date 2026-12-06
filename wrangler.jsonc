@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "brotech-2",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+  "vars": {
+    "APP_NAME": "BRO TECH",
+    "APP_ENV": "production",
+    "FREE_SHIPPING_THRESHOLD_INR": "1999",
+    "STANDARD_SHIPPING_INR": "149",
+    "PAYMENT_MODE": "deferred_offline"
+  }
+}
