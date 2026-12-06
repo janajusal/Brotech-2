@@ -322,3 +322,90 @@ describe('BRO TECH Dark Neon Elite — Full PostgreSQL API & Security Suite', ()
     expect(logs.logs.some((l) => l.action === 'PRODUCT_CREATED')).toBe(true);
   });
 });
+
+describe('BRO TECH Dark Neon Elite — Preview Fallback Mode (No DATABASE_URL)', () => {
+  const previewApp = createApiApp();
+  const previewEnv = {
+    APP_NAME: 'BRO TECH',
+    APP_ENV: 'production',
+    FREE_SHIPPING_THRESHOLD_INR: '1999',
+    STANDARD_SHIPPING_INR: '149',
+    PAYMENT_MODE: 'deferred_offline',
+    SESSION_SECRET: 'preview-secret-key-0123456789abcdef',
+  } as unknown as AppBindings;
+
+  it('serves home catalog, images, cart, deferred checkout, and admin console without DATABASE_URL', async () => {
+    const health = await previewApp.request('/api/health', {}, previewEnv);
+    expect(health.status).toBe(200);
+    const hJson = (await health.json()) as { databaseMode: string; neonConnected: boolean };
+    expect(hJson.databaseMode).toBe('preview_fallback');
+    expect(hJson.neonConnected).toBe(false);
+
+    const homeRes = await previewApp.request('/api/catalog/home', {}, previewEnv);
+    expect(homeRes.status).toBe(200);
+    const home = (await homeRes.json()) as {
+      categories: unknown[];
+      newArrivals: Array<{ primaryImage: string }>;
+      liveCounts: { totalProducts: number };
+    };
+    expect(home.categories.length).toBe(8);
+    expect(home.liveCounts.totalProducts).toBe(12);
+    expect(home.newArrivals[0].primaryImage).toContain('/images/');
+
+    const addCart = await previewApp.request(
+      '/api/cart/items',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productId: 1, quantity: 1 }),
+      },
+      previewEnv,
+    );
+    expect(addCart.status).toBe(201);
+    const cartCookie = extractCookies(addCart);
+
+    const orderRes = await previewApp.request(
+      '/api/checkout/orders',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: cartCookie },
+        body: JSON.stringify({
+          email: 'preview@brotech.in',
+          customerName: 'Preview Shopper',
+          customerPhone: '9876543210',
+          couponCode: 'NEON15',
+          shippingAddress: {
+            fullName: 'Preview Shopper',
+            phone: '9876543210',
+            line1: 'Station Bazar',
+            city: 'Jaleswar',
+            state: 'Odisha',
+            postalCode: '756032',
+            country: 'India',
+          },
+        }),
+      },
+      previewEnv,
+    );
+    expect(orderRes.status).toBe(201);
+
+    const adminLogin = await previewApp.request(
+      '/api/auth/login',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'admin@brotech.in', password: 'BroTechAdmin!2026' }),
+      },
+      previewEnv,
+    );
+    expect(adminLogin.status).toBe(200);
+    const adminCookie = extractCookies(adminLogin);
+
+    const adminOv = await previewApp.request(
+      '/api/admin/overview',
+      { headers: { Cookie: adminCookie } },
+      previewEnv,
+    );
+    expect(adminOv.status).toBe(200);
+  });
+});

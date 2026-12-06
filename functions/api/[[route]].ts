@@ -4,6 +4,7 @@ import { sql } from 'drizzle-orm';
 import { resolveSessionUser, validateSameOrigin, type AppVariables } from '../lib/auth';
 import { createDb, type AppDb } from '../lib/db';
 import type { AppBindings } from '../lib/env';
+import { createPreviewApiApp } from '../lib/preview-mode';
 import { accountRoutes } from '../routes/account';
 import { adminRoutes } from '../routes/admin';
 import { authRoutes } from '../routes/auth';
@@ -17,6 +18,7 @@ export interface AppFactoryOptions {
 
 export function createApiApp(options: AppFactoryOptions = {}) {
   const app = new Hono<{ Bindings: AppBindings; Variables: AppVariables }>().basePath('/api');
+  const previewApp = createPreviewApiApp();
 
   // Security headers + same-origin CSRF protection
   app.use('*', async (c, next) => {
@@ -32,10 +34,20 @@ export function createApiApp(options: AppFactoryOptions = {}) {
     await next();
   });
 
+  // When DATABASE_URL is not configured yet on Cloudflare Pages, route cleanly to built-in catalog preview
+  app.use('*', async (c, next) => {
+    if (!options.resolveDb && !c.env?.DATABASE_URL?.trim()) {
+      return previewApp.fetch(c.req.raw, c.env);
+    }
+    await next();
+  });
+
   // Database initialization & session resolution per request
   app.use('*', async (c, next) => {
     try {
-      const db = options.resolveDb ? options.resolveDb(c.env || ({} as AppBindings)) : createDb(c.env);
+      const db = options.resolveDb
+        ? options.resolveDb(c.env || ({} as AppBindings))
+        : createDb(c.env);
       c.set('db', db);
       const user = await resolveSessionUser(db, c.req.raw);
       c.set('user', user);
@@ -60,6 +72,8 @@ export function createApiApp(options: AppFactoryOptions = {}) {
       status: 'ok',
       service: 'BRO TECH — DARK NEON ELITE',
       runtime: 'cloudflare-pages',
+      databaseMode: 'neon_postgres',
+      neonConnected: true,
       paymentMode: 'deferred_offline',
       timestamp: new Date().toISOString(),
     });
