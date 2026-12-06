@@ -123,7 +123,6 @@ const PRODUCTS = SEED_PRODUCTS.map((p, idx) => {
     isBestseller: p.isBestseller,
     isNewArrival: p.isNewArrival,
     isLimitedOffer: p.isLimitedOffer,
-    offerEndsAt: p.isLimitedOffer ? new Date(Date.now() + 72 * 3600_000).toISOString() : null,
     ratingAvg: 4.8,
     reviewCount: 2,
     stockAvailable: p.stock,
@@ -137,6 +136,10 @@ const PRODUCTS = SEED_PRODUCTS.map((p, idx) => {
     defaultVariantId: variants[0]?.id ?? null,
   };
 });
+
+function getPreviewOfferEndsAt(isLimitedOffer: boolean): string | null {
+  return isLimitedOffer ? new Date(Date.now() + 72 * 3600_000).toISOString() : null;
+}
 
 function toProductCard(p: (typeof PRODUCTS)[number]) {
   return {
@@ -153,7 +156,7 @@ function toProductCard(p: (typeof PRODUCTS)[number]) {
     isBestseller: p.isBestseller,
     isNewArrival: p.isNewArrival,
     isLimitedOffer: p.isLimitedOffer,
-    offerEndsAt: p.offerEndsAt,
+    offerEndsAt: getPreviewOfferEndsAt(p.isLimitedOffer),
     ratingAvg: p.ratingAvg,
     reviewCount: p.reviewCount,
     stockAvailable: p.stockAvailable,
@@ -174,108 +177,111 @@ function toProductCard(p: (typeof PRODUCTS)[number]) {
   };
 }
 
-const SAMPLE_ORDERS: PreviewOrderRecord[] = [
-  {
-    id: 1,
-    orderNumber: 'BT-2026-1042',
-    email: 'customer@brotech.in',
-    customerName: 'Aarav Mohanty',
-    customerPhone: '9437012345',
-    shippingAddress: {
-      fullName: 'Aarav Mohanty',
-      phone: '9437012345',
-      line1: 'Plot 42, Sahid Nagar Main Road',
-      line2: 'Near Esplanade One',
-      city: 'Bhubaneswar',
-      state: 'Odisha',
-      postalCode: '751007',
-      country: 'India',
+function getSampleOrders(): PreviewOrderRecord[] {
+  const now = Date.now();
+  return [
+    {
+      id: 1,
+      orderNumber: 'BT-2026-1042',
+      email: 'customer@brotech.in',
+      customerName: 'Aarav Mohanty',
+      customerPhone: '9437012345',
+      shippingAddress: {
+        fullName: 'Aarav Mohanty',
+        phone: '9437012345',
+        line1: 'Plot 42, Sahid Nagar Main Road',
+        line2: 'Near Esplanade One',
+        city: 'Bhubaneswar',
+        state: 'Odisha',
+        postalCode: '751007',
+        country: 'India',
+      },
+      status: 'delivered',
+      paymentMode: 'deferred_offline',
+      paymentStatus: 'pending_integration',
+      paymentIntentRef: 'DEF-BT-2026-1042',
+      subtotalInr: 49999,
+      discountInr: 4500,
+      shippingInr: 0,
+      taxInr: 8999,
+      totalInr: 45499,
+      couponCode: 'NEON15',
+      trackingNumber: 'BTX-OD-884120',
+      carrier: 'BRO TECH Express Odisha',
+      notes: 'Sample seeded order',
+      createdAt: new Date(now - 6 * 86400_000).toISOString(),
+      updatedAt: new Date(now - 4 * 86400_000).toISOString(),
+      items: [
+        {
+          id: 1,
+          productId: 1,
+          productName: PRODUCTS[0].name,
+          variantName: 'Obsidian Standard Kit',
+          sku: PRODUCTS[0].sku,
+          unitPriceInr: 49999,
+          quantity: 1,
+          totalPriceInr: 49999,
+          imageUrl: PRODUCTS[0].primaryImage,
+        },
+      ],
     },
-    status: 'delivered',
-    paymentMode: 'deferred_offline',
-    paymentStatus: 'pending_integration',
-    paymentIntentRef: 'DEF-BT-2026-1042',
-    subtotalInr: 49999,
-    discountInr: 4500,
-    shippingInr: 0,
-    taxInr: 8999,
-    totalInr: 45499,
-    couponCode: 'NEON15',
-    trackingNumber: 'BTX-OD-884120',
-    carrier: 'BRO TECH Express Odisha',
-    notes: 'Sample seeded order',
-    createdAt: new Date(Date.now() - 6 * 86400_000).toISOString(),
-    updatedAt: new Date(Date.now() - 4 * 86400_000).toISOString(),
-    items: [
-      {
-        id: 1,
-        productId: 1,
-        productName: PRODUCTS[0].name,
-        variantName: 'Obsidian Standard Kit',
-        sku: PRODUCTS[0].sku,
-        unitPriceInr: 49999,
-        quantity: 1,
-        totalPriceInr: 49999,
-        imageUrl: PRODUCTS[0].primaryImage,
+    {
+      id: 2,
+      orderNumber: 'BT-2026-1089',
+      email: 'customer@brotech.in',
+      customerName: 'Aarav Mohanty',
+      customerPhone: '9437012345',
+      shippingAddress: {
+        fullName: 'Aarav Mohanty',
+        phone: '9437012345',
+        line1: 'OT Road, Cinema Bazar',
+        city: 'Balasore',
+        state: 'Odisha',
+        postalCode: '756001',
+        country: 'India',
       },
-    ],
-  },
-  {
-    id: 2,
-    orderNumber: 'BT-2026-1089',
-    email: 'customer@brotech.in',
-    customerName: 'Aarav Mohanty',
-    customerPhone: '9437012345',
-    shippingAddress: {
-      fullName: 'Aarav Mohanty',
-      phone: '9437012345',
-      line1: 'OT Road, Cinema Bazar',
-      city: 'Balasore',
-      state: 'Odisha',
-      postalCode: '756001',
-      country: 'India',
+      status: 'shipped',
+      paymentMode: 'deferred_offline',
+      paymentStatus: 'pending_integration',
+      paymentIntentRef: 'DEF-BT-2026-1089',
+      subtotalInr: 15498,
+      discountInr: 500,
+      shippingInr: 0,
+      taxInr: 2790,
+      totalInr: 14998,
+      couponCode: 'BROTECH500',
+      trackingNumber: 'BTX-IN-993011',
+      carrier: 'BRO TECH Express Pan-India',
+      notes: 'Sample active shipment',
+      createdAt: new Date(now - 2 * 86400_000).toISOString(),
+      updatedAt: new Date(now - 1 * 86400_000).toISOString(),
+      items: [
+        {
+          id: 2,
+          productId: 7,
+          productName: PRODUCTS[6].name,
+          variantName: 'Standard Stabilizer Kit',
+          sku: PRODUCTS[6].sku,
+          unitPriceInr: 12999,
+          quantity: 1,
+          totalPriceInr: 12999,
+          imageUrl: PRODUCTS[6].primaryImage,
+        },
+        {
+          id: 3,
+          productId: 11,
+          productName: PRODUCTS[10].name,
+          variantName: 'Anodized Graphite + 5 Heads',
+          sku: PRODUCTS[10].sku,
+          unitPriceInr: 2499,
+          quantity: 1,
+          totalPriceInr: 2499,
+          imageUrl: PRODUCTS[10].primaryImage,
+        },
+      ],
     },
-    status: 'shipped',
-    paymentMode: 'deferred_offline',
-    paymentStatus: 'pending_integration',
-    paymentIntentRef: 'DEF-BT-2026-1089',
-    subtotalInr: 15498,
-    discountInr: 500,
-    shippingInr: 0,
-    taxInr: 2790,
-    totalInr: 14998,
-    couponCode: 'BROTECH500',
-    trackingNumber: 'BTX-IN-993011',
-    carrier: 'BRO TECH Express Pan-India',
-    notes: 'Sample active shipment',
-    createdAt: new Date(Date.now() - 2 * 86400_000).toISOString(),
-    updatedAt: new Date(Date.now() - 1 * 86400_000).toISOString(),
-    items: [
-      {
-        id: 2,
-        productId: 7,
-        productName: PRODUCTS[6].name,
-        variantName: 'Standard Stabilizer Kit',
-        sku: PRODUCTS[6].sku,
-        unitPriceInr: 12999,
-        quantity: 1,
-        totalPriceInr: 12999,
-        imageUrl: PRODUCTS[6].primaryImage,
-      },
-      {
-        id: 3,
-        productId: 11,
-        productName: PRODUCTS[10].name,
-        variantName: 'Anodized Graphite + 5 Heads',
-        sku: PRODUCTS[10].sku,
-        unitPriceInr: 2499,
-        quantity: 1,
-        totalPriceInr: 2499,
-        imageUrl: PRODUCTS[10].primaryImage,
-      },
-    ],
-  },
-];
+  ];
+}
 
 function encodeJsonCookie(val: unknown): string {
   return encodeURIComponent(JSON.stringify(val));
@@ -608,7 +614,10 @@ export function createPreviewApiApp() {
       .map(toProductCard);
 
     return c.json({
-      product: prod,
+      product: {
+        ...prod,
+        offerEndsAt: getPreviewOfferEndsAt(prod.isLimitedOffer),
+      },
       reviews: [
         {
           id: prod.id * 10 + 1,
@@ -861,7 +870,7 @@ export function createPreviewApiApp() {
     const contact = (c.req.query('contact') || '').trim().toLowerCase();
     const cookies = parseCookieHeader(c.req.header('Cookie'));
     const cookieOrders = decodeJsonCookie<PreviewOrderRecord[]>(cookies[PREVIEW_ORDERS_COOKIE], []);
-    const allOrders = [...cookieOrders, ...SAMPLE_ORDERS];
+    const allOrders = [...cookieOrders, ...getSampleOrders()];
 
     const ord = allOrders.find((o) => o.orderNumber === orderNumber);
     if (!ord) return c.json({ error: 'Order not found.' }, 404);
@@ -1034,7 +1043,7 @@ export function createPreviewApiApp() {
     const user = await verifyAuthCookieToken(cookies[PREVIEW_AUTH_COOKIE], c.env.SESSION_SECRET || '');
     if (!user) return c.json({ error: 'Please sign in.' }, 401);
     const cookieOrders = decodeJsonCookie<PreviewOrderRecord[]>(cookies[PREVIEW_ORDERS_COOKIE], []);
-    return c.json({ orders: [...cookieOrders, ...SAMPLE_ORDERS] });
+    return c.json({ orders: [...cookieOrders, ...getSampleOrders()] });
   });
 
   app.get('/account/orders/:orderNumber', async (c) => {
@@ -1043,7 +1052,7 @@ export function createPreviewApiApp() {
     if (!user) return c.json({ error: 'Please sign in.' }, 401);
     const num = c.req.param('orderNumber').toUpperCase();
     const cookieOrders = decodeJsonCookie<PreviewOrderRecord[]>(cookies[PREVIEW_ORDERS_COOKIE], []);
-    const found = [...cookieOrders, ...SAMPLE_ORDERS].find((o) => o.orderNumber === num);
+    const found = [...cookieOrders, ...getSampleOrders()].find((o) => o.orderNumber === num);
     if (!found) return c.json({ error: 'Order not found' }, 404);
     return c.json({ order: found });
   });
@@ -1060,7 +1069,7 @@ export function createPreviewApiApp() {
   app.get('/admin/overview', (c) => {
     const cookies = parseCookieHeader(c.req.header('Cookie'));
     const cookieOrders = decodeJsonCookie<PreviewOrderRecord[]>(cookies[PREVIEW_ORDERS_COOKIE], []);
-    const allOrders = [...cookieOrders, ...SAMPLE_ORDERS];
+    const allOrders = [...cookieOrders, ...getSampleOrders()];
     const totalRevenueInr = allOrders.reduce((s, o) => s + o.totalInr, 0);
     const lowStockAlerts = PRODUCTS.filter((p) => p.stockAvailable <= 5).map((p) => ({
       inventoryId: p.id,
@@ -1123,7 +1132,7 @@ export function createPreviewApiApp() {
   app.get('/admin/orders', (c) => {
     const cookies = parseCookieHeader(c.req.header('Cookie'));
     const cookieOrders = decodeJsonCookie<PreviewOrderRecord[]>(cookies[PREVIEW_ORDERS_COOKIE], []);
-    return c.json({ orders: [...cookieOrders, ...SAMPLE_ORDERS] });
+    return c.json({ orders: [...cookieOrders, ...getSampleOrders()] });
   });
   app.get('/admin/coupons', (c) =>
     c.json({ coupons: SEED_COUPONS.map((cp, i) => ({ id: i + 1, ...cp })) }),
